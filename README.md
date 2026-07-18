@@ -5,31 +5,30 @@ name with a fresh quote from a trailblazing Black woman each time you open it.
 Open, local, no subscription. Nothing phones home; nothing is deleted without
 your OK.
 
-## Install it (about 2 minutes)
+## Install it — just double-click (about 2 minutes)
 
-**Easiest — one line.** Open the **Terminal** app (press ⌘-Space, type
-“Terminal”, press Return), then paste this and press Return:
+1. **[⬇︎ Download Install-Bloom.zip](https://github.com/wdixon357-beep/bloom-mac/releases/download/v1.0/Install-Bloom.zip)**
+2. **Double-click the downloaded file** to unzip it — you'll get **Install Bloom**.
+3. **Double-click “Install Bloom.”**
+   - macOS will likely say it's from an *unidentified developer* (normal for a
+     gift like this). **Hold Control, click “Install Bloom,” choose “Open,” then
+     “Open” again.** It only asks once.
+4. A little window does everything for you. When it's done, a **🌸 spark**
+   appears in your menu bar.
+5. **One last thing so Bloom can help with your files:** it shows a banner with a
+   button — click it, find **Bloom** in the list, turn it **on**, then click the
+   🌸 ▸ Quit and open Bloom again. Done! 💗
 
+> If macOS says Python needs installing, a box will pop up — click **Install**,
+> wait a few minutes, then double-click **Install Bloom** again.
+
+<details><summary>Prefer to use Terminal? (one line)</summary>
+
+Open Terminal (⌘-Space → “Terminal”), paste, and press Return:
 ```bash
 cd ~ && curl -fsSL https://github.com/wdixon357-beep/bloom-mac/archive/refs/heads/main.tar.gz | tar xz && ~/bloom-mac-main/install.sh
 ```
-
-That downloads Bloom, installs it, and starts it — a **🌸 spark** appears in your
-menu bar. (If it says Python is missing, run `xcode-select --install` first,
-click Install, wait, then paste the line again.)
-
-**Or the click-y way:**
-1. On this page, click the green **Code** button ▸ **Download ZIP**.
-2. Double-click the downloaded ZIP to unzip it.
-3. Open **Terminal**, type `cd ` (with a space), drag the unzipped folder onto
-   the Terminal window, press Return. Then run:  `./install.sh`
-
-**Last step — let Bloom see your files:** it shows a banner with a button, or go
-to System Settings ▸ Privacy & Security ▸ **Full Disk Access** ▸ **+** ▸ add
-`/Applications/Bloom.app` ▸ turn it **on** ▸ quit & reopen Bloom.
-
-That's it! Click the 🌸 in your menu bar any time, or open **Bloom** from
-Spotlight. 💗
+</details>
 
 ---
 
