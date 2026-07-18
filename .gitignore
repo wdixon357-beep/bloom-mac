@@ -1,0 +1,9 @@
+.venv/
+build.noindex/
+__pycache__/
+*.pyc
+.DS_Store
+.bloom.lock
+.bloom_url
+settings.json
+activity.log

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom — Mac Optimizer</title>
+  <link rel="icon" href="/static/emblem.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>window.BLOOM_TOKEN = "__BLOOM_TOKEN__"; window.BLOOM_VERSION = "__BLOOM_VERSION__";</script>
+</head>
+<body>
+  <!-- welcome splash: fades in, holds, fades out -->
+  <div class="welcome" id="welcome" aria-hidden="true">
+    <div class="welcome-inner">
+      <img class="welcome-emblem" src="/static/emblem.svg" alt="">
+      <div class="welcome-title" id="welcome-greeting">Hello, Brieanna</div>
+      <div class="welcome-quote" id="welcome-quote"></div>
+      <div class="welcome-author" id="welcome-author"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-emblem" src="/static/emblem.svg" alt="Bloom">
+        <div>
+          <div class="brand-name">Bloom</div>
+          <div class="brand-ver">v<span id="ver"></span></div>
+        </div>
+      </div>
+      <div class="brand-rule" aria-hidden="true"></div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard"><span>◎</span> Smart Scan</button>
+        <button class="nav-item" data-view="cleanup"><span>✦</span> Cleanup</button>
+        <button class="nav-item" data-view="memory"><span>⚡</span> Memory</button>
+        <button class="nav-item" data-view="freespace"><span>◇</span> Free Space</button>
+        <button class="nav-item" data-view="storage"><span>▦</span> Storage</button>
+        <button class="nav-item" data-view="duplicates"><span>⧉</span> Duplicates</button>
+        <button class="nav-item" data-view="screenshots"><span>◳</span> Screenshots</button>
+        <button class="nav-item" data-view="apps"><span>⊟</span> Uninstaller</button>
+        <button class="nav-item" data-view="privacy"><span>👁</span> Privacy</button>
+        <button class="nav-item" data-view="maintenance"><span>⚙</span> Maintenance</button>
+        <button class="nav-item" data-view="security"><span>🛡</span> Security</button>
+        <button class="nav-item" data-view="activity"><span>≣</span> Activity</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mini-stat"><span>Disk free</span><b id="mini-disk">—</b></div>
+        <div class="mini-stat"><span>Memory used</span><b id="mini-mem">—</b></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="mobile-top">
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+        <img class="mobile-emblem" src="/static/emblem.svg" alt="">
+        <span class="mobile-title">Bloom</span>
+      </div>
+      <div class="nav-backdrop" id="nav-backdrop"></div>
+      <div class="fda-banner" id="fda-banner" style="display:none">
+        <div class="fda-ico">🔒</div>
+        <div class="fda-text">
+          <b>Bloom needs Full Disk Access to scan your files.</b>
+          <span>macOS is hiding your Desktop, Documents, Downloads &amp; screenshots. Click below, turn on <b>Bloom</b> in the list (add it with <b>+</b> if needed), then quit &amp; reopen Bloom.</span>
+        </div>
+        <button class="btn primary" id="fda-open">Open Full Disk Access settings</button>
+        <button class="btn ghost" id="fda-recheck">Re-check</button>
+      </div>
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <header class="view-head">
+          <h1>Smart Scan</h1>
+          <p class="sub">One click checks junk, storage, and security — nothing is deleted without your say-so.</p>
+        </header>
+
+        <div class="score-banner" id="score-banner" style="display:none">
+          <div class="score-ring" id="score-ring"><span id="score-num">—</span></div>
+          <div class="score-body">
+            <div class="score-grade" id="score-grade">Checking…</div>
+            <div class="score-issues" id="score-issues"></div>
+          </div>
+        </div>
+
+        <div class="health-grid" id="health-grid"></div>
+
+        <div class="scan-hero">
+          <img class="hero-spark" src="/static/emblem.svg" alt="" aria-hidden="true">
+          <button class="scan-btn" id="smart-scan">Run Smart Scan</button>
+          <div class="scan-status" id="scan-status">Ready.</div>
+        </div>
+
+        <div class="results" id="smart-results"></div>
+      </section>
+
+      <!-- CLEANUP -->
+      <section class="view" id="view-cleanup">
+        <header class="view-head">
+          <h1>Cleanup</h1>
+          <p class="sub">Reclaimable junk by category. Review, tick what you want, then clean.</p>
+        </header>
+        <div class="toolbar">
+          <button class="btn" id="rescan-junk">Rescan</button>
+          <button class="btn ghost" id="select-all">Select all</button>
+          <div class="spacer"></div>
+          <div class="reclaim">Selected: <b id="selected-size">0 B</b></div>
+          <button class="btn primary" id="clean-btn" disabled>Clean selected</button>
+        </div>
+        <div id="junk-list" class="card-list"><div class="empty">Click Rescan to scan for junk.</div></div>
+      </section>
+
+      <!-- MEMORY -->
+      <section class="view" id="view-memory">
+        <header class="view-head">
+          <h1>Memory</h1>
+          <p class="sub">Live view, updated every 3 seconds. Quit the hogs, or free inactive memory system-wide.</p>
+        </header>
+        <div class="mem-hero">
+          <div class="mem-gauge">
+            <div class="mem-pct" id="mem-pct">—</div>
+            <div class="mem-pressure" id="mem-pressure">pressure: —</div>
+            <div class="mem-sub" id="mem-sub">— of —</div>
+          </div>
+          <div class="mem-bars" id="mem-bars"></div>
+          <div class="mem-actions">
+            <button class="btn primary" id="mem-free">Free Memory Now</button>
+            <div class="mem-note">Runs macOS <code>purge</code> — asks for your admin password.</div>
+            <div class="mem-swap" id="mem-swap"></div>
+          </div>
+        </div>
+        <h2 class="section-h">Top memory users <span class="live-dot" title="live"></span></h2>
+        <div id="mem-procs" class="card-list"><div class="empty">Loading…</div></div>
+      </section>
+
+      <!-- FREE SPACE -->
+      <section class="view" id="view-freespace">
+        <header class="view-head">
+          <h1>Free Space</h1>
+          <p class="sub">Every quick win in one place. Tick what to clear, then one click frees it all.</p>
+        </header>
+        <div class="fs-hero" id="fs-hero"></div>
+        <div class="toolbar">
+          <button class="btn" id="fs-rescan">Rescan</button>
+          <div class="spacer"></div>
+          <div class="reclaim">Selected: <b id="fs-selected">0 B</b></div>
+          <button class="btn primary" id="fs-free" disabled>Free up now</button>
+        </div>
+        <div id="fs-progress"></div>
+        <div id="fs-list" class="card-list"><div class="empty">Scanning quick wins…</div></div>
+        <p class="sub" style="margin-top:18px">Bigger hauls: <a class="link" data-go="duplicates">Duplicates</a> · <a class="link" data-go="screenshots">Screenshots</a> · <a class="link" data-go="apps">Uninstaller</a> · <a class="link" data-go="storage">Large &amp; old files</a></p>
+      </section>
+
+      <!-- STORAGE -->
+      <section class="view" id="view-storage">
+        <header class="view-head">
+          <h1>Storage</h1>
+          <p class="sub">See what's eating your disk. Drill in by clicking folders.</p>
+        </header>
+        <div class="toolbar">
+          <button class="btn" id="storage-home">🏠 Home</button>
+          <button class="btn ghost" id="storage-up">↑ Up</button>
+          <div class="crumb" id="storage-crumb"></div>
+        </div>
+        <div id="diskmap" class="bar-list"><div class="empty">Loading…</div></div>
+        <h2 class="section-h">Large &amp; old files</h2>
+        <p class="sub">Files over 200&nbsp;MB not touched in 90+ days.</p>
+        <div id="large-old" class="card-list"><div class="empty">Scanning…</div></div>
+      </section>
+
+      <!-- DUPLICATES -->
+      <section class="view" id="view-duplicates">
+        <header class="view-head">
+          <h1>Duplicates</h1>
+          <p class="sub">Finds <b>byte-for-byte identical</b> copies — certain matches only, so removing them is always safe. One copy of each is always kept.</p>
+        </header>
+        <div class="toolbar">
+          <div class="seg" id="dup-seg">
+            <button class="seg-btn active" data-dup="files">📄 Files</button>
+            <button class="seg-btn" data-dup="photos">🖼 Photos</button>
+          </div>
+          <label class="sortlabel">In: <select id="dup-scope" class="select"><option>Loading…</option></select></label>
+          <div class="spacer"></div>
+          <span id="dup-summary" class="reclaim"></span>
+          <button class="btn primary" id="dup-scan">Scan</button>
+        </div>
+        <div id="dup-progress"></div>
+        <div class="toolbar" id="dup-actions" style="display:none">
+          <button class="btn ghost" id="dup-select-all">Select all duplicates</button>
+          <button class="btn ghost" id="dup-clear">Clear</button>
+          <div class="spacer"></div>
+          <div class="reclaim">Selected: <b id="dup-selected">0 B</b></div>
+          <button class="btn danger" id="dup-delete" disabled>Move selected to Trash</button>
+        </div>
+        <div id="dup-list" class="card-list"><div class="empty">Pick <b>Files</b> or <b>Photos</b>, then <b>Scan</b>. By default Bloom keeps the oldest copy and selects the rest.</div></div>
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section class="view" id="view-screenshots">
+        <header class="view-head">
+          <h1>Screenshots</h1>
+          <p class="sub">Screenshots macOS itself has flagged. Take a lot, use once? Clear them out. Deleted to the Trash, so they're recoverable.</p>
+        </header>
+        <div class="toolbar">
+          <button class="btn primary" id="ss-scan">Scan</button>
+          <button class="btn ghost" id="ss-select-all">Select all</button>
+          <button class="btn ghost" id="ss-clear">Clear</button>
+          <div class="spacer"></div>
+          <div class="reclaim">Selected: <b id="ss-selected">0 B</b></div>
+          <button class="btn danger" id="ss-delete" disabled>Move selected to Trash</button>
+        </div>
+        <div id="ss-progress"></div>
+        <div id="ss-grid" class="shot-grid"><div class="empty">Click <b>Scan</b> to find screenshots saved on your Mac.</div></div>
+      </section>
+
+      <!-- APPS -->
+      <section class="view" id="view-apps">
+        <header class="view-head">
+          <h1>Uninstaller</h1>
+          <p class="sub">Removes an app <em>and</em> its leftover support files — to the Trash, so it's recoverable.</p>
+        </header>
+        <div class="toolbar">
+          <input type="search" id="app-search" placeholder="Filter apps…" class="search">
+          <label class="sortlabel">Sort:
+            <select id="app-sort" class="select">
+              <option value="size">Largest first</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+          <div class="spacer"></div>
+          <button class="btn" id="reload-apps">Reload</button>
+        </div>
+        <div id="app-list" class="card-list"><div class="empty">Loading apps…</div></div>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="view" id="view-privacy">
+        <header class="view-head">
+          <h1>Privacy</h1>
+          <p class="sub">Clear cookies, browsing history, and caches per browser — plus macOS recent-items lists. <b>Clearing cookies signs you out of websites.</b></p>
+        </header>
+        <div class="toolbar">
+          <button class="btn" id="priv-rescan">Rescan</button>
+          <div class="spacer"></div>
+        </div>
+        <div id="priv-progress"></div>
+        <div id="priv-list" class="card-list"><div class="empty">Scanning browsers…</div></div>
+      </section>
+
+      <!-- MAINTENANCE -->
+      <section class="view" id="view-maintenance">
+        <header class="view-head">
+          <h1>Maintenance</h1>
+          <p class="sub">Tune-up scripts. Some ask for your admin password (macOS handles that dialog).</p>
+        </header>
+        <div id="maint-list" class="card-list"><div class="empty">Loading…</div></div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="view" id="view-security">
+        <header class="view-head">
+          <h1>Security</h1>
+          <p class="sub">Real ClamAV scanning, startup-item heuristics, and your Mac's built-in defences.</p>
+        </header>
+        <div id="protection" class="prot-grid"></div>
+
+        <div class="sec-card">
+          <div class="sec-card-head">
+            <h2>ClamAV virus scan</h2>
+            <div id="clamav-badge" class="badge">checking…</div>
+          </div>
+          <div id="clamav-body" class="sec-card-body"></div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-card-head">
+            <h2>Startup items (persistence)</h2>
+            <button class="btn" id="scan-persist">Scan</button>
+          </div>
+          <div id="persist-body" class="sec-card-body"><div class="empty">Click Scan to inspect launch agents &amp; daemons.</div></div>
+        </div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="view" id="view-activity">
+        <header class="view-head">
+          <h1>Activity</h1>
+          <p class="sub">A transparent record of everything Bloom has changed — what, when, how much, and whether it's recoverable from the Trash.</p>
+        </header>
+        <div id="activity-summary" class="reclaim" style="margin-bottom:14px"></div>
+        <div id="activity-list" class="card-list"><div class="empty">Loading…</div></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <header class="view-head">
+          <h1>Settings</h1>
+          <p class="sub">Control proactive alerts and automatic upkeep.</p>
+        </header>
+        <div id="settings-list" class="card-list"><div class="empty">Loading…</div></div>
+
+        <h2 class="section-h">📱 Remote access (phone &amp; tablet)</h2>
+        <p class="sub">Reach this dashboard from your iPhone/iPad on the same Wi-Fi to run cleanups on your Mac remotely. Off by default.</p>
+        <div id="remote-card" class="card-list"><div class="empty">Loading…</div></div>
+
+        <p class="sub" style="margin-top:20px">Bloom v<span id="ver2"></span> · a local, private, open Mac optimizer. Nothing leaves your machine.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- confirm modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3 id="modal-title">Confirm</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="modal-cancel">Cancel</button>
+        <button class="btn danger" id="modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

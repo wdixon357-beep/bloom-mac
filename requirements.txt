@@ -1,0 +1,5 @@
+# Bloom dependencies. The core engine + dashboard use only the Python standard
+# library and native macOS tools. These two provide the menu-bar item and the
+# native (non-browser) dashboard window:
+rumps>=0.4.0
+pyobjc-framework-WebKit>=9.0
